@@ -1,919 +1,214 @@
 <!DOCTYPE html>
-<html lang="bn" class="dark">
+<html lang="bn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>AN-NOOR MADRASAH • ADMISSION PORTAL</title>
-
-<!-- Tailwind CSS -->
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        y2kBg: '#070012', y2kCard: '#120024', y2kNav: '#190038',
-        neonPink: '#ff007f', neonCyan: '#00f0ff',
-        neonPurple: '#9d00ff', neonLime: '#00ff66', neonGold: '#ffcc00'
-      },
-      fontFamily: { sans: ['Hind Siliguri','sans-serif'], y2k: ['Orbitron','sans-serif'] }
-    }
-  }
-}
-</script>
-
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
-
-<style>
-* { -webkit-tap-highlight-color: transparent; }
-html, body { overflow-x: hidden; scroll-behavior: smooth; }
-
-body {
-  font-family: 'Hind Siliguri', sans-serif;
-  background: #070012; color: #f8fafc;
-  background-image: 
-    radial-gradient(circle at 10% 20%, rgba(255, 0, 127, 0.12) 0%, transparent 40%),
-    radial-gradient(circle at 90% 80%, rgba(0, 240, 255, 0.12) 0%, transparent 40%),
-    linear-gradient(rgba(157, 0, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 30px 30px, 30px 30px;
-  animation: bg-pulse 12s ease-in-out infinite alternate;
-}
-
-@keyframes bg-pulse {
-  0% { background-position: 0% 0%, 0% 0%, 0 0, 0 0; }
-  100% { background-position: 50% 50%, -50% -50%, 30px 30px, 30px 30px; }
-}
-
-@keyframes float-smooth {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-7px) rotate(1deg); }
-}
-
-@keyframes pulse-glow {
-  0%, 100% { filter: drop-shadow(0 0 6px rgba(0, 240, 255, 0.6)); }
-  50% { filter: drop-shadow(0 0 16px rgba(255, 0, 127, 0.8)); }
-}
-
-@keyframes slide-up-smooth {
-  from { transform: translateY(30px); opacity: 0; filter: blur(4px); }
-  to { transform: translateY(0); opacity: 1; filter: blur(0); }
-}
-
-@keyframes scale-pop {
-  0% { transform: scale(0.92); opacity: 0; }
-  60% { transform: scale(1.02); opacity: 1; }
-  100% { transform: scale(1); }
-}
-
-@keyframes shimmer-sweep {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
-}
-
-.anim-float { animation: float-smooth 5s ease-in-out infinite; }
-.anim-slide-up { animation: slide-up-smooth 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
-.anim-pop { animation: scale-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
-.anim-glow { animation: pulse-glow 3s infinite alternate; }
-
-.chrome-title {
-  background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 40%, #94a3b8 70%, #ffffff 100%);
-  -webkit-background-clip: text; background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.8));
-}
-
-.neon-pink { color: #ff007f; text-shadow: 0 0 8px rgba(255, 0, 127, 0.7); }
-.neon-cyan { color: #00f0ff; text-shadow: 0 0 8px rgba(0, 240, 255, 0.7); }
-
-.y2k-btn {
-  background: linear-gradient(135deg, #ff007f 0%, #9d00ff 50%, #00f0ff 100%);
-  background-size: 200% 200%;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  box-shadow: 0 4px 15px rgba(157, 0, 255, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.5);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-.y2k-btn:hover {
-  background-position: 100% 0;
-  box-shadow: 0 6px 20px rgba(0, 240, 255, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.8);
-  transform: translateY(-2px);
-}
-.y2k-btn:active { transform: scale(0.95); }
-
-.glass-card {
-  background: linear-gradient(135deg, rgba(25, 0, 56, 0.75), rgba(7, 0, 18, 0.88));
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 0, 127, 0.22);
-  box-shadow: 0 10px 40px rgba(0,0,0,0.6), inset 0 1px 1px rgba(255, 255, 255, 0.1);
-  transition: border-color 0.3s ease;
-}
-.glass-card:hover {
-  border-color: rgba(0, 240, 255, 0.4);
-}
-
-.form-input {
-  transition: all 0.25s ease;
-}
-.form-input:focus {
-  box-shadow: 0 0 0 2px rgba(0, 240, 255, 0.5), 0 0 15px rgba(0, 240, 255, 0.35) !important;
-  border-color: #00f0ff !important;
-  transform: scale(1.01);
-}
-
-select option { background: #120024; color: #f8fafc; }
-canvas { touch-action: none; }
-.no-scrollbar::-webkit-scrollbar { display: none; }
-.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-.chip-btn { transition: all 0.25s ease; }
-.chip-btn.active {
-  background: linear-gradient(135deg, #ff007f, #9d00ff);
-  color: #fff; font-weight: 800; border-color: #ff007f !important;
-  box-shadow: 0 0 14px rgba(255, 0, 127, 0.7);
-  transform: translateY(-1px);
-}
-
-.sparkle {
-  position: fixed; width: 4px; height: 4px; background: #00f0ff; border-radius: 50%;
-  box-shadow: 0 0 8px #00f0ff, 0 0 16px #00f0ff;
-  animation: float-smooth 4s ease-in-out infinite; pointer-events: none; z-index: 1;
-}
-
-.progress-track { height: 8px; background: rgba(255, 255, 255, 0.1); border-radius: 99px; overflow: hidden; }
-.progress-fill {
-  height: 100%; background: linear-gradient(90deg, #ff007f, #9d00ff, #00f0ff);
-  background-size: 200% 100%; animation: shimmer-sweep 2s linear infinite; transition: width 0.4s ease;
-}
-
-@media print {
-  body * { visibility: hidden !important; }
-  #printableSlip, #printableSlip * { visibility: visible !important; }
-  #printableSlip {
-    position: absolute !important; left: 0 !important; top: 0 !important;
-    width: 100% !important; color: #000 !important; background: #fff !important; padding: 24px !important;
-  }
-}
-</style>
-</head>
-
-<body class="min-h-screen flex flex-col justify-between max-w-md mx-auto border-x border-neonPurple/30 relative shadow-2xl">
-
-<div id="sparkleLayer"></div>
-
-<!-- TOAST NOTIFICATION -->
-<div id="toast" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-[100] glass-card px-5 py-3 rounded-full flex items-center space-x-2.5 min-w-[240px] justify-center shadow-2xl transition-all">
-  <i id="toastIcon" class="fa-solid fa-circle-check neon-cyan text-lg"></i>
-  <span id="toastMsg" class="text-xs font-bold text-white tracking-wide">সফল!</span>
-</div>
-
-<!-- HEADER -->
-<header class="glass-card mx-2 mt-2 rounded-2xl px-4 py-3 flex items-center justify-between sticky top-2 z-30 anim-slide-up">
-  <div class="flex items-center space-x-3">
-    <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-neonPink via-neonPurple to-neonCyan p-[1.5px] anim-float anim-glow">
-      <div class="w-full h-full bg-y2kBg rounded-[10px] flex items-center justify-center">
-        <i class="fa-solid fa-kaaba neon-pink text-base"></i>
-      </div>
-    </div>
-    <div>
-      <h1 class="text-[12px] font-black tracking-widest chrome-title uppercase">AN-NOOR MADRASAH</h1>
-      <p id="liveHeaderTime" class="text-[10px] neon-cyan font-bold font-mono -mt-0.5 tracking-wider">00:00:00 AM</p>
-    </div>
-  </div>
-  <div class="flex items-center space-x-2">
-    <button onclick="showStudentForm()" title="ভর্তি ফরম"
-      class="w-9 h-9 rounded-xl bg-neonPink/15 border border-neonPink/40 text-neonPink flex items-center justify-center text-sm active:scale-90 transition hover:bg-neonPink hover:text-white shadow-lg">
-      <i class="fa-solid fa-file-pen"></i>
-    </button>
-    <button onclick="toggleAdminView()" title="অ্যাডমিন"
-      class="w-9 h-9 rounded-xl bg-neonCyan/15 border border-neonCyan/40 text-neonCyan flex items-center justify-center text-sm active:scale-90 transition hover:bg-neonCyan hover:text-black shadow-lg">
-      <i class="fa-solid fa-user-shield"></i>
-    </button>
-  </div>
-</header>
-
-<!-- MAIN CONTENT -->
-<main class="flex-grow overflow-y-auto no-scrollbar p-3 space-y-4">
-
-  <!-- ══════════ STUDENT FORM ══════════ -->
-  <section id="studentFormSec" class="space-y-3 anim-fade-in">
-    <div class="glass-card p-4.5 rounded-3xl space-y-4">
-
-      <div class="text-center border-b border-white/10 pb-3">
-        <span class="text-[9px] bg-gradient-to-r from-neonPink via-neonPurple to-neonCyan text-white font-black px-3.5 py-1 rounded-full uppercase tracking-widest shadow-md inline-block anim-float">
-          ✦ ONLINE ADMISSION PORTAL ✦
-        </span>
-        <h2 class="text-xl font-black chrome-title mt-2">অনলাইন ভর্তি আবেদন</h2>
-        <p class="text-[10px] text-slate-400 mt-0.5">আজকের তারিখ: <span id="autoFormDate" class="neon-cyan font-bold"></span></p>
-
-        <div class="mt-3">
-          <div class="flex justify-between text-[10px] font-bold text-slate-400 mb-1">
-            <span>আবেদন অগ্রগতির হার</span>
-            <span id="progressLabel" class="neon-cyan">0%</span>
-          </div>
-          <div class="progress-track">
-            <div id="progressFill" class="progress-fill" style="width:0%"></div>
-          </div>
-        </div>
-      </div>
-
-      <form id="admissionForm" class="space-y-3.5 text-xs" onsubmit="window.handleStudentSubmit(event)">
-
-        <!-- PHOTO UPLOAD -->
-        <div class="bg-y2kBg/80 p-3 rounded-2xl border border-neonCyan/40 space-y-2 shadow-inner">
-          <label class="text-[10px] font-black neon-cyan uppercase flex items-center">
-            <i class="fa-solid fa-camera mr-1.5 text-sm"></i> শিক্ষার্থীর ছবি (গ্যালারি থেকে সিলেক্ট করুন)
-          </label>
-          <div class="flex items-center space-x-3">
-            <div class="w-16 h-16 rounded-2xl bg-y2kNav border-2 border-dashed border-neonPink/60 flex items-center justify-center overflow-hidden flex-shrink-0 shadow-lg">
-              <img id="photoPreview" src="" class="hidden w-full h-full object-cover">
-              <i id="photoPlaceholder" class="fa-solid fa-user-plus text-neonPink/60 text-2xl anim-float"></i>
-            </div>
-            <div class="flex-1">
-              <input type="file" id="stuPhotoFile" accept="image/*" class="hidden" onchange="handlePhotoFile(event)">
-              <button type="button" onclick="document.getElementById('stuPhotoFile').click()"
-                class="w-full y2k-btn text-white text-[11px] font-black py-2.5 rounded-xl flex items-center justify-center space-x-1.5">
-                <i class="fa-solid fa-image"></i>
-                <span>ছবি পছন্দ করুন</span>
-              </button>
-              <p id="photoStatus" class="text-[9px] text-slate-400 mt-1">অটো-কমপ্রেস ফিচার সক্রিয়</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="bg-y2kBg/80 p-2.5 rounded-xl border border-white/10 flex items-center justify-between">
-          <span class="text-[11px] font-bold text-slate-300">আবেদনকৃত দেশ:</span>
-          <span class="text-xs font-black neon-cyan flex items-center">🇧🇩 বাংলাদেশ</span>
-        </div>
-
-        <!-- TYPE CHIPS -->
-        <div class="bg-y2kBg/80 p-3 rounded-xl border border-white/10 space-y-2.5">
-          <div>
-            <label class="text-[10px] font-bold text-slate-400 block mb-1">আবাসিক ব্যবস্থা</label>
-            <button type="button" class="chip-btn active w-full py-2 rounded-xl border border-white/10 bg-y2kNav text-[11px] font-bold">অনাবাসিক (Day School)</button>
-            <input type="hidden" id="resTypeVal" value="অনাবাসিক">
-          </div>
-          <div>
-            <label class="text-[10px] font-bold text-slate-400 block mb-1">শিক্ষার্থীর ধরন</label>
-            <div class="flex space-x-2">
-              <button type="button" onclick="selectChip('stuType','নতুন',this)" class="chip-btn stuType-btn active flex-1 py-2 rounded-xl border border-white/10 bg-y2kNav text-[11px] font-bold">নতুন শিক্ষার্থী</button>
-              <button type="button" onclick="selectChip('stuType','পুরাতন',this)" class="chip-btn stuType-btn flex-1 py-2 rounded-xl border border-white/10 bg-y2kNav text-[11px] font-bold text-slate-300">পুরাতন শিক্ষার্থী</button>
-            </div>
-            <input type="hidden" id="stuTypeVal" value="নতুন">
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2.5">
-          <div>
-            <label class="text-[11px] font-bold text-slate-300">শিক্ষার্থীর নাম</label>
-            <input type="text" id="stuName" oninput="updateProgress()" placeholder="শিক্ষার্থীর নাম" class="form-input w-full mt-1 p-2.5 bg-y2kBg border border-white/15 rounded-xl text-white focus:outline-none">
-          </div>
-          <div>
-            <label class="text-[11px] font-bold text-slate-300">বয়স</label>
-            <select id="stuAge" onchange="updateProgress()" class="form-input w-full mt-1 p-2.5 bg-y2kBg border border-white/15 rounded-xl text-white focus:outline-none">
-              <option value="">বয়স সিলেক্ট করুন</option>
-              <option>৪ বছর</option><option>৫ বছর</option><option>৬ বছর</option>
-              <option>৭ বছর</option><option>৮ বছর</option><option>৯ বছর</option>
-              <option>১০ বছর</option><option>১১ বছর</option><option>১২ বছর</option>
-              <option>১৩ বছর</option><option>১৪ বছর</option><option>১৫ বছর+</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2.5">
-          <div>
-            <label class="text-[11px] font-bold text-slate-300">জন্ম তারিখ</label>
-            <input type="date" id="stuDob" onchange="updateProgress()" class="form-input w-full mt-1 p-2.5 bg-y2kBg border border-white/15 rounded-xl text-white focus:outline-none">
-          </div>
-          <div>
-            <label class="text-[11px] font-bold text-slate-300">জন্ম নিবন্ধন নম্বর</label>
-            <input type="number" id="stuNid" oninput="updateProgress()" placeholder="ঐচ্ছিক (যদি থাকে)" class="form-input w-full mt-1 p-2.5 bg-y2kBg border border-white/15 rounded-xl text-white focus:outline-none">
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2.5">
-          <div>
-            <label class="text-[11px] font-bold text-slate-300">পিতার নাম</label>
-            <input type="text" id="fatherName" oninput="updateProgress()" placeholder="পিতার নাম" class="form-input w-full mt-1 p-2.5 bg-y2kBg border border-white/15 rounded-xl text-white focus:outline-none">
-          </div>
-          <div>
-            <label class="text-[11px] font-bold text-slate-300">পিতার পেশা</label>
-            <select id="fatherOcc" onchange="updateProgress()" class="form-input w-full mt-1 p-2.5 bg-y2kBg border border-white/15 rounded-xl text-white focus:outline-none">
-              <option>কৃষি</option><option>ব্যবসা</option><option>চাকরি</option>
-              <option>শিক্ষকতা</option><option>ইমামতি</option><option>প্রবাসী</option><option>অন্যান্য</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2.5">
-          <div>
-            <label class="text-[11px] font-bold text-slate-300">মাতার নাম</label>
-            <input type="text" id="motherName" oninput="updateProgress()" placeholder="মাতার নাম" class="form-input w-full mt-1 p-2.5 bg-y2kBg border border-white/15 rounded-xl text-white focus:outline-none">
-          </div>
-          <div>
-            <label class="text-[11px] font-bold text-slate-300">মাতার পেশা</label>
-            <select id="motherOcc" onchange="updateProgress()" class="form-input w-full mt-1 p-2.5 bg-y2kBg border border-white/15 rounded-xl text-white focus:outline-none">
-              <option>গৃহিনী</option><option>শিক্ষকতা</option><option>চাকরি</option><option>অন্যান্য</option>
-            </select>
-          </div>
-        </div>
-
-        <!-- PERMANENT ADDRESS -->
-        <div class="bg-y2kBg/80 p-3 rounded-xl border border-neonPink/40 space-y-2">
-          <label class="text-[10px] font-black neon-pink uppercase flex items-center">
-            <i class="fa-solid fa-location-dot mr-1"></i> স্থায়ী ঠিকানা
-          </label>
-          <div class="grid grid-cols-2 gap-2">
-            <select id="permDist" onchange="loadThanas('permDist','permThana')" class="form-input w-full p-2 bg-y2kNav border border-white/10 rounded-lg text-white focus:outline-none"></select>
-            <select id="permThana" class="form-input w-full p-2 bg-y2kNav border border-white/10 rounded-lg text-white focus:outline-none"></select>
-          </div>
-          <div class="grid grid-cols-2 gap-2">
-            <input type="text" id="permVill" oninput="updateProgress()" placeholder="গ্রাম/মহল্লা" class="form-input p-2 bg-y2kNav border border-white/10 rounded-lg text-white focus:outline-none">
-            <input type="text" id="permPo" oninput="updateProgress()" placeholder="ডাকঘর" class="form-input p-2 bg-y2kNav border border-white/10 rounded-lg text-white focus:outline-none">
-          </div>
-        </div>
-
-        <!-- TEMPORARY ADDRESS -->
-        <div class="bg-y2kBg/80 p-3 rounded-xl border border-neonCyan/40 space-y-2">
-          <label class="text-[10px] font-black neon-cyan uppercase flex items-center">
-            <i class="fa-solid fa-map-pin mr-1"></i> অস্থায়ী ঠিকানা
-          </label>
-          <div class="grid grid-cols-2 gap-2">
-            <select id="tempDist" onchange="loadThanas('tempDist','tempThana')" class="form-input w-full p-2 bg-y2kNav border border-white/10 rounded-lg text-white focus:outline-none"></select>
-            <select id="tempThana" class="form-input w-full p-2 bg-y2kNav border border-white/10 rounded-lg text-white focus:outline-none"></select>
-          </div>
-          <div class="grid grid-cols-2 gap-2">
-            <input type="text" id="tempVill" oninput="updateProgress()" placeholder="গ্রাম/মহল্লা" class="form-input p-2 bg-y2kNav border border-white/10 rounded-lg text-white focus:outline-none">
-            <input type="text" id="tempPo" oninput="updateProgress()" placeholder="ডাকঘর" class="form-input p-2 bg-y2kNav border border-white/10 rounded-lg text-white focus:outline-none">
-          </div>
-        </div>
-
-        <div>
-          <label class="text-[11px] font-bold text-slate-300">অভিভাবকের মোবাইল নম্বর</label>
-          <input type="tel" id="stuPhone" oninput="updateProgress()" placeholder="017xxxxxxxx" class="form-input w-full mt-1 p-2.5 bg-y2kBg border border-white/15 rounded-xl text-white focus:outline-none">
-        </div>
-
-        <div class="grid grid-cols-3 gap-2">
-          <input type="text" id="guardianName" oninput="updateProgress()" placeholder="অভিভাবকের নাম" class="form-input p-2.5 bg-y2kBg border border-white/15 rounded-xl text-white focus:outline-none">
-          <select id="guardianRel" class="form-input p-2.5 bg-y2kBg border border-white/15 rounded-xl text-white focus:outline-none">
-            <option>পিতা</option><option>মাতা</option><option>ভাই</option><option>চাচা</option><option>মামা</option><option>অন্যান্য</option>
-          </select>
-          <select id="guardianOcc" class="form-input p-2.5 bg-y2kBg border border-white/15 rounded-xl text-white focus:outline-none">
-            <option>কৃষি</option><option>ব্যবসা</option><option>চাকরি</option><option>অন্যান্য</option>
-          </select>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2">
-          <input type="text" id="murabbiName" oninput="updateProgress()" placeholder="তা'লীমী মুরব্বীর নাম" class="form-input p-2.5 bg-y2kBg border border-white/15 rounded-xl text-white focus:outline-none">
-          <input type="text" id="prevInst" oninput="updateProgress()" placeholder="পূর্বের প্রতিষ্ঠানের নাম" class="form-input p-2.5 bg-y2kBg border border-white/15 rounded-xl text-white focus:outline-none">
-        </div>
-
-        <div>
-          <label class="text-[11px] font-bold text-slate-300">কোন শ্রেণীতে ভর্তি হতে ইচ্ছুক</label>
-          <select id="stuClass" onchange="updateProgress()" class="form-input w-full mt-1 p-2.5 bg-y2kBg border border-white/15 rounded-xl text-white focus:outline-none">
-            <option>প্লে শ্রেণী</option><option>নার্সারি</option><option>প্রথম শ্রেণী</option>
-            <option>দ্বিতীয় শ্রেণী</option><option>তৃতীয় শ্রেণী</option>
-          </select>
-        </div>
-
-        <!-- DIGITAL SIGNATURE CANVAS -->
-        <div class="bg-y2kBg/80 p-3 rounded-xl border border-neonPurple/50 space-y-2">
-          <div class="flex justify-between items-center">
-            <label class="text-[10px] font-black neon-pink flex items-center">
-              <i class="fa-solid fa-pen-nib mr-1"></i> ডিজিটাল স্বাক্ষর (মোবাইলে আঙুল দিয়ে দিন)
-            </label>
-            <button type="button" onclick="clearSignature()" class="text-[9px] bg-rose-500/20 text-rose-300 px-2 py-0.5 rounded-md border border-rose-500/40 font-bold active:scale-95">মুছুন</button>
-          </div>
-          <canvas id="sigCanvas" width="320" height="100" class="w-full h-24 bg-y2kNav border border-white/20 rounded-xl cursor-crosshair shadow-inner"></canvas>
-        </div>
-
-        <button type="submit" id="submitBtn"
-          class="w-full y2k-btn text-white font-black py-3.5 rounded-2xl text-sm transition active:scale-95 flex items-center justify-center space-x-2 mt-4 shadow-xl">
-          <i class="fa-solid fa-paper-plane"></i>
-          <span>ভর্তি ফরম জমা দিন</span>
-        </button>
-        <p class="text-[9px] text-center text-slate-400 italic mt-1">
-          * কোনো তথ্য বাকি থাকলেও সমস্যা নেই — যে তথ্য দিয়েছেন তাই জমা হয়ে যাবে
-        </p>
-      </form>
-    </div>
-  </section>
-
-  <!-- ══════════ ADMIN LOGIN ══════════ -->
-  <section id="adminLoginSec" class="hidden space-y-3 anim-pop">
-    <div class="glass-card p-6 rounded-3xl text-xs space-y-4">
-      <div class="text-center border-b border-white/10 pb-3">
-        <div class="w-16 h-16 rounded-full bg-gradient-to-tr from-neonCyan to-neonPurple flex items-center justify-center text-white text-2xl mx-auto mb-2 anim-float shadow-xl">
-          <i class="fa-solid fa-user-lock"></i>
-        </div>
-        <h2 class="text-lg font-black chrome-title">অ্যাডমিন অ্যাক্সেস</h2>
-        <p class="text-[10px] text-slate-400 mt-0.5">গোপন অ্যাডমিন পাসওয়ার্ডটি প্রবেশ করান</p>
-      </div>
-      <div>
-        <label class="text-[11px] font-bold text-slate-300">পাসওয়ার্ড</label>
-        <input type="password" id="adminPass" placeholder="" onkeydown="if(event.key==='Enter')loginAdmin()"
-          class="w-full mt-1.5 p-3 bg-y2kBg border border-white/20 rounded-xl text-white focus:outline-none focus:border-neonCyan text-center text-base tracking-widest">
-      </div>
-      <button onclick="loginAdmin()" class="w-full y2k-btn text-white font-black py-3.5 rounded-xl text-xs active:scale-95 shadow-lg">
-        <i class="fa-solid fa-unlock mr-1"></i> ড্যাশবোর্ডে প্রবেশ করুন
-      </button>
-    </div>
-  </section>
-
-  <!-- ══════════ ADMIN DASHBOARD ══════════ -->
-  <section id="adminDashSec" class="hidden space-y-3 anim-fade-in">
-    <div class="flex justify-between items-center glass-card p-3 rounded-2xl">
-      <div>
-        <h2 class="text-xs font-black chrome-title flex items-center">
-          <i class="fa-solid fa-user-shield neon-cyan mr-1.5 text-sm"></i> অ্যাডমিন কন্ট্রোল প্যানেল
-        </h2>
-        <p class="text-[9px] text-slate-400">লাইভ ভর্তি আবেদনের রিয়েলটাইম ডাটা</p>
-      </div>
-      <button onclick="logoutAdmin()" class="text-[9px] bg-rose-500/20 text-rose-300 font-bold px-3 py-1.5 rounded-xl border border-rose-500/40 active:scale-90 shadow-md">
-        <i class="fa-solid fa-right-from-bracket mr-1"></i> Logout
-      </button>
-    </div>
-
-    <div class="grid grid-cols-2 gap-2.5">
-      <div class="glass-card p-3.5 rounded-2xl text-center anim-slide-up">
-        <p class="neon-pink text-2xl font-black font-mono" id="totalAppsCount">0</p>
-        <p class="text-[9px] text-slate-400 font-bold">মোট ভর্তি আবেদন</p>
-      </div>
-      <div class="glass-card p-3.5 rounded-2xl text-center anim-slide-up" style="animation-delay:.1s">
-        <p class="neon-cyan text-2xl font-black font-mono" id="todayAppsCount">0</p>
-        <p class="text-[9px] text-slate-400 font-bold">আজকের নতুন আবেদন</p>
-      </div>
-    </div>
-
-    <div id="applicationsList" class="space-y-2.5"></div>
-  </section>
-</main>
-
-<!-- PRINTABLE OFFICIAL SLIP -->
-<div id="printableSlip" class="hidden p-6 text-black space-y-4">
-  <div class="text-center border-b-2 border-black pb-3">
-    <h2 class="text-xl font-bold">আন-নূর ইন্টারন্যাশনাল মাদরাসা</h2>
-    <p class="text-[10px]">পাঁচকাঠি (মিঞারহাট), পটুরিয়া, গোসাইরহাট, শরীয়তপুর। মোবাইল: ০১৩২৯-১৪২০০০</p>
-    <div class="my-2 inline-block border border-black px-4 py-1 text-sm font-bold bg-gray-100">অনলাইন ভর্তি ফরম</div>
-  </div>
-  <div id="printDetails" class="space-y-2 text-xs leading-relaxed"></div>
-</div>
-
-<!-- FOOTER -->
-<footer class="glass-card mx-2 mb-2 rounded-2xl py-3 text-center shadow-lg">
-  <p class="text-[10px] font-black tracking-widest text-slate-300 uppercase">
-    Developed by <span class="text-rose-500 animate-pulse text-xs">❤️‍োল</span>
-    <span class="neon-cyan font-black tracking-wider">HM Abu Sayed Misbah</span>
-  </p>
-</footer>
-
-<!-- JavaScript Functions & App Logic -->
-<script>
-const bdLocationData = {
-  "শরীয়তপুর":["গোসাইরহাট","শরীয়তপুর সদর","নড়িয়া","জাজিরা","ভেদেরগঞ্জ","ডামুড্যা"],
-  "সিলেট":["সিলেট সদর","দক্ষিণ সুর সুরমা","বীণাবাজার","গোলাপগঞ্জ","জৈন্তাপুর","কানাইঘাট","কোম্পানীগঞ্জ","জকিগঞ্জ","ফেঞ্চুগঞ্জ","বালাগঞ্জ","বিশ্বনাথ","ওসমানীনগর","গোয়াইনঘাট"],
-  "ঢাকা":["ধানমন্ডি","মিরপুর","উত্তরা","গুলশান","মোহাম্মদপুর","সাভার","ধামরাই","কেরানীগঞ্জ","নবাবগঞ্জ","দোহার"],
-  "চট্টগ্রাম":["কোতোয়ালী","পাঁচলাইশ","পতেঙ্গা","হালিশহর","হাটহাজারী","পটিয়া","সীতাকুণ্ড","মিরসরাই","রাউজান"],
-  "কুমিল্লা":["কুমিল্লা সদর","লাকসাম","চৌদ্দগ্রাম","দাউদকান্দি","দেবীদ্বার","বরুড়া","ব্রাহ্মণপাড়া","বুড়িচং","মুরাদনগর"],
-  "দিনাজপুর":["দিনাজপুর সদর","বিরামপুর","বীরগঞ্জ","বোচাগঞ্জ","ফুলবাড়ী","পার্বতীপুর","হাকিমপুর","কাহারোল"],
-  "রংপুর":["রংপুর সদর","পীরগঞ্জ","মিঠাপুকুর","কাউনিয়া","গংগাচড়া","পীরগাছা","বদরগঞ্জ","তারাগঞ্জ"],
-  "বগুড়া":["বগুড়া সদর","শেরপুর","শিবগঞ্জ","ধুনট","নন্দীগ্রাম","আদমদীঘি","দুপুরচাঁচিয়া","গাবতলী"],
-  "ময়মনসিংহ":["ময়মনসিংহ সদর","মুক্তাগাছা","ফুলবাড়ীয়া","ত্রিশাল","ভালুকা","গফরগাঁও","ঈশ্বরগঞ্জ"],
-  "খুলনা":["খুলনা সদর","সোনাডাঙ্গা","খালিশপুর","রূপসা","তেরখাদা","ডুমুরিয়া","পাইকগাছা","বটিয়াঘাটা"],
-  "বরিশাল":["বরিশাল সদর","বাকেরগঞ্জ","বাবুগঞ্জ","উজিরপুর","মেহেন্দিগঞ্জ","মুলাদী","হিজলা","গৌরনদী"],
-  "মৌলভীবাজার":["মৌলভীবাজার সদর","শ্রীমঙ্গল","কমলগঞ্জ","কূলউড়া","রাজনগর","বড়লেখা","জুড়ী"],
-  "সুনামগঞ্জ":["সুনামগঞ্জ সদর","ছাতক","জগন্নাথপুর","দোয়ারাবাজার","দিরাই","শাল্লা","ধর্মপাশা","তাহিরপুর"],
-  "হবিগঞ্জ":["হবিগঞ্জ সদর","নবীগঞ্জ","বাহুবল","চুনারুঘাট","মাধবপুর","লাখাই","আজমিরীগঞ্জ","বানিয়াচং"],
-  "গাজীপুর":["গাজীপুর সদর","কালীগঞ্জ","কাপাসিয়া","শ্রীপুর","কালিয়াকৈর"],
-  "নারায়ণগঞ্জ":["নারায়ণগঞ্জ সদর","বন্দর","আড়াইহাজার","রূপগঞ্জ","সোনারগাঁও"],
-  "ফরিদপুর":["ফরিদপুর সদর","আলফাডাঙ্গা","বোয়ালমারী","চরভদ্রাসন","নগরকান্দা","মধুখালী"],
-  "রাজশাহী":["বোয়ালিয়া","রাজপাড়া","মতিহার","শাহমখদুম","পবা","গোদাগাড়ী","তানোর"],
-  "পাবনা":["পাবনা সদর","ঈশ্বরদী","অষ্টগ্রাম","চাটমোহর","সুজানগর"],
-  "কুষ্টিয়া":["কুষ্টিয়া সদর","কুমারখালী","খোকসা","মিরপুর","ভেড়ামারা","দৌলতপুর"],
-  "যশোর":["যশোর সদর","চৌগাছা","ঝিকরগাছা","বাঘারপাড়া","মনিরামপুর","কেশবপুর"],
-  "নোয়াখালী":["সুধারাম","বেগমগঞ্জ","চাটখিল","কোম্পানীগঞ্জ","সেনবাগ","হাতিয়া"],
-  "ফেনী":["ফেনী সদর","দাগনভূঁইয়া","ছাগলনাইয়া","পরশুরাম","ফুলগাজী","সোনাগাজী"],
-  "কক্সবাজার":["কক্সবাজার সদর","চকরিয়া","টেকনাফ","উখিয়া","মহেশখালী","পেকুয়া"],
-  "চাঁদপুর":["চাঁদপুর সদর","হাজীগঞ্জ","শাহরাস্তি","মতলব উত্তর","মতলব দক্ষিণ","ফরিদগঞ্জ"]
-};
-
-function populateDistricts() {
-  const permDist = document.getElementById('permDist');
-  const tempDist = document.getElementById('tempDist');
-  let opts = '';
-  for (let d in bdLocationData) opts += `<option value="${d}">${d}</option>`;
-  permDist.innerHTML = opts;
-  tempDist.innerHTML = opts;
-  permDist.value = "শরীয়তপুর";
-  tempDist.value = "শরীয়তপুর";
-  loadThanas('permDist','permThana');
-  loadThanas('tempDist','tempThana');
-}
-
-function loadThanas(distId, thanaId) {
-  const d = document.getElementById(distId).value;
-  const t = document.getElementById(thanaId);
-  t.innerHTML = (bdLocationData[d] || ["গোসাইরহাট"]).map(x => `<option>${x}</option>`).join('');
-}
-
-function selectChip(type, val, btn) {
-  document.querySelectorAll('.'+type+'-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  document.getElementById(type+'Val').value = val;
-}
-
-/* Canvas Signature Initialization */
-let sigCanvasCtx, sigDrawing = false;
-function initCanvas() {
-  const c = document.getElementById('sigCanvas');
-  if(!c) return;
-  sigCanvasCtx = c.getContext('2d');
-  sigCanvasCtx.strokeStyle = '#00f0ff';
-  sigCanvasCtx.lineWidth = 2.5;
-  sigCanvasCtx.lineCap = 'round';
-  sigCanvasCtx.shadowColor = '#ff007f';
-  sigCanvasCtx.shadowBlur = 6;
-
-  const pos = e => {
-    const r = c.getBoundingClientRect();
-    const t = e.touches ? e.touches[0] : e;
-    return { x: (t.clientX - r.left) * (c.width/r.width), y: (t.clientY - r.top) * (c.height/r.height) };
-  };
-  const start = e => { e.preventDefault(); sigDrawing = true; const p = pos(e); sigCanvasCtx.beginPath(); sigCanvasCtx.moveTo(p.x,p.y); };
-  const draw  = e => { if(!sigDrawing) return; e.preventDefault(); const p = pos(e); sigCanvasCtx.lineTo(p.x,p.y); sigCanvasCtx.stroke(); };
-  const stop  = () => sigDrawing = false;
-
-  c.addEventListener('mousedown', start); c.addEventListener('mousemove', draw);
-  c.addEventListener('mouseup', stop);   c.addEventListener('mouseleave', stop);
-  c.addEventListener('touchstart', start, {passive:false});
-  c.addEventListener('touchmove',  draw,  {passive:false});
-  c.addEventListener('touchend',   stop);
-}
-
-function clearSignature() {
-  const c = document.getElementById('sigCanvas');
-  if(sigCanvasCtx && c) sigCanvasCtx.clearRect(0, 0, c.width, c.height);
-}
-
-/* Image Auto Compression */
-function compressImage(file, maxDim = 400, quality = 0.7) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = e => {
-      const img = new Image();
-      img.onload = () => {
-        let { width, height } = img;
-        if (width > maxDim || height > maxDim) {
-          if (width > height) { height = (height*maxDim)/width; width = maxDim; }
-          else { width = (width*maxDim)/height; height = maxDim; }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>অ্যাপ ডাউনলোড করুন - অফিশিয়াল ওয়েবসাইট</title>
+    <!-- Tailwind CSS লোড করা হচ্ছে -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Hind Siliguri এবং Inter) যুক্ত করা হচ্ছে -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Hind Siliguri', 'Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 4s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        }
+                    }
+                }
+            }
         }
-        const cvs = document.createElement('canvas');
-        cvs.width = width; cvs.height = height;
-        cvs.getContext('2d').drawImage(img, 0, 0, width, height);
-        resolve(cvs.toDataURL('image/jpeg', quality));
-      };
-      img.onerror = reject;
-      img.src = e.target.result;
-    };
-    reader.onerror = reject;
-    reader.readAsDataURL(file);
-  });
-}
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-emerald-500 selection:text-white flex flex-col min-h-screen">
 
-let studentPhotoBase64 = '';
-async function handlePhotoFile(e) {
-  const file = e.target.files[0];
-  if (!file) return;
-  try {
-    document.getElementById('photoStatus').innerText = 'প্রসেসিং করা হচ্ছে…';
-    studentPhotoBase64 = await compressImage(file, 400, 0.7);
-    const prev = document.getElementById('photoPreview');
-    prev.src = studentPhotoBase64;
-    prev.classList.remove('hidden');
-    document.getElementById('photoPlaceholder').classList.add('hidden');
-    document.getElementById('photoStatus').innerHTML = '<span style="color:#00ff66">✓ ছবি তৈরি সম্পন্ন</span>';
-    updateProgress();
-  } catch (err) {
-    document.getElementById('photoStatus').innerText = '❌ ছবি পড়া সম্ভব হয়নি';
-  }
-}
-
-/* UI Helpers */
-function startClock() {
-  const el = document.getElementById('liveHeaderTime');
-  const tick = () => { if(el) el.innerText = new Date().toLocaleTimeString('en-US'); };
-  tick(); setInterval(tick, 1000);
-  document.getElementById('autoFormDate').innerText = new Date().toLocaleDateString('bn-BD');
-}
-
-function showStudentForm() {
-  document.getElementById('studentFormSec').classList.remove('hidden');
-  document.getElementById('adminLoginSec').classList.add('hidden');
-  document.getElementById('adminDashSec').classList.add('hidden');
-}
-
-function toggleAdminView() {
-  const isLog = localStorage.getItem('misbah_admin_auth') === 'true';
-  document.getElementById('studentFormSec').classList.add('hidden');
-  if (isLog) {
-    document.getElementById('adminDashSec').classList.remove('hidden');
-    document.getElementById('adminLoginSec').classList.add('hidden');
-  } else {
-    document.getElementById('adminLoginSec').classList.remove('hidden');
-    document.getElementById('adminDashSec').classList.add('hidden');
-  }
-}
-
-function loginAdmin() {
-  const pass = document.getElementById('adminPass').value;
-  if (pass === 'misbah123') {
-    localStorage.setItem('misbah_admin_auth','true');
-    showToast("অ্যাডমিন লগইন সফল!");
-    toggleAdminView();
-  } else {
-    showToast("ভুল পাসওয়ার্ড!", "fa-triangle-exclamation");
-  }
-}
-
-function logoutAdmin() {
-  localStorage.removeItem('misbah_admin_auth');
-  showToast("লগআউট করা হয়েছে");
-  showStudentForm();
-}
-
-function showToast(msg, icon = 'fa-circle-check') {
-  const toast = document.getElementById('toast');
-  document.getElementById('toastMsg').innerText = msg;
-  document.getElementById('toastIcon').className = `fa-solid ${icon} neon-cyan text-lg`;
-  toast.classList.remove('hidden');
-  toast.classList.add('anim-pop');
-  clearTimeout(window._toastTimer);
-  window._toastTimer = setTimeout(() => {
-    toast.classList.add('hidden'); toast.classList.remove('anim-pop');
-  }, 2600);
-}
-
-const progressFieldIds = [
-  'stuName','stuAge','stuDob','stuNid','fatherName','fatherOcc','motherName','motherOcc',
-  'permVill','permPo','tempVill','tempPo','stuPhone','guardianName','murabbiName','prevInst','stuClass'
-];
-
-function updateProgress() {
-  let filled = 0;
-  progressFieldIds.forEach(id => {
-    const el = document.getElementById(id);
-    if (el && el.value && el.value.trim() !== '') filled++;
-  });
-  if (studentPhotoBase64) filled++;
-
-  const total = progressFieldIds.length + 1;
-  const pct = Math.round((filled / total) * 100);
-  document.getElementById('progressLabel').innerText = pct + '%';
-  document.getElementById('progressFill').style.width = pct + '%';
-}
-
-function initSparkles() {
-  const layer = document.getElementById('sparkleLayer');
-  for (let i = 0; i < 20; i++) {
-    const s = document.createElement('div');
-    s.className = 'sparkle';
-    s.style.left = Math.random() * 100 + 'vw';
-    s.style.top  = Math.random() * 100 + 'vh';
-    s.style.animationDelay = (Math.random() * 4) + 's';
-    layer.appendChild(s);
-  }
-}
-
-window.addEventListener('DOMContentLoaded', () => {
-  populateDistricts();
-  initCanvas();
-  startClock();
-  initSparkles();
-});
-</script>
-
-<!-- Firebase Cloud Engine and LocalStorage Engine -->
-<script type="module">
-const FIREBASE_CONFIG = {
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: ""
-};
-
-const USE_FIREBASE = FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.apiKey.length > 10;
-let app, auth, db;
-let allApplications = [];
-
-const LS_KEY = 'annoor_admissions_v1';
-function lsLoad() {
-  try { return JSON.parse(localStorage.getItem(LS_KEY) || '[]'); } catch { return []; }
-}
-function lsSave(arr) { localStorage.setItem(LS_KEY, JSON.stringify(arr)); }
-
-function refreshLocalList() {
-  allApplications = lsLoad();
-  renderAdminList();
-}
-
-async function initBackend() {
-  if (USE_FIREBASE) {
-    const { initializeApp } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js");
-    const { getAuth, signInAnonymously } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js");
-    const { getFirestore, collection, onSnapshot } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js");
-
-    app  = initializeApp(FIREBASE_CONFIG);
-    auth = getAuth(app);
-    db   = getFirestore(app);
-
-    try { await signInAnonymously(auth); } catch (e) {}
-
-    const colRef = collection(db, 'admissions');
-    onSnapshot(colRef, snap => {
-      allApplications = [];
-      snap.forEach(d => allApplications.push({ id: d.id, ...d.data() }));
-      renderAdminList();
-    });
-  } else {
-    refreshLocalList();
-  }
-}
-
-async function addApplication(payload) {
-  if (USE_FIREBASE) {
-    const { collection, addDoc } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js");
-    await addDoc(collection(db, 'admissions'), payload);
-  } else {
-    const arr = lsLoad();
-    payload.id = 'local_' + Date.now() + '_' + Math.random().toString(36).slice(2,7);
-    arr.unshift(payload);
-    lsSave(arr);
-    refreshLocalList();
-  }
-}
-
-window.deleteApplication = async function(id) {
-  if(!confirm("আপনি কি এই ভর্তি আবেদনটি ডিলিট করতে চান?")) return;
-  if (USE_FIREBASE) {
-    const { doc, deleteDoc } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js");
-    await deleteDoc(doc(db, 'admissions', id));
-  } else {
-    const arr = lsLoad().filter(x => x.id !== id);
-    lsSave(arr);
-    refreshLocalList();
-  }
-  showToast("আবেদন মুছে ফেলা হয়েছে");
-};
-
-window.handleStudentSubmit = async function(e) {
-  e.preventDefault();
-  const btn = document.getElementById('submitBtn');
-  const original = btn.innerHTML;
-  btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span class="ml-2">ফরম জমা হচ্ছে…</span>';
-  btn.disabled = true;
-
-  const get = id => (document.getElementById(id)?.value || '').trim();
-
-  const payload = {
-    resType: get('resTypeVal') || 'অনাবাসিক',
-    stuType: get('stuTypeVal') || 'নতুন',
-    name: get('stuName') || 'নাম দেওয়া হয়নি',
-    age: get('stuAge'),
-    dob: get('stuDob'),
-    nid: get('stuNid'),
-    fatherName: get('fatherName'),
-    fatherOcc: get('fatherOcc'),
-    motherName: get('motherName'),
-    motherOcc: get('motherOcc'),
-    permDist: get('permDist'),
-    permThana: get('permThana'),
-    permVill: get('permVill'),
-    permPo: get('permPo'),
-    tempDist: get('tempDist'),
-    tempThana: get('tempThana'),
-    tempVill: get('tempVill'),
-    tempPo: get('tempPo'),
-    phone: get('stuPhone') || 'নম্বর নেই',
-    guardianName: get('guardianName'),
-    guardianRel: get('guardianRel'),
-    guardianOcc: get('guardianOcc'),
-    murabbiName: get('murabbiName'),
-    prevInst: get('prevInst'),
-    stuClass: get('stuClass') || 'প্লে শ্রেণী',
-    photo: studentPhotoBase64 || '',
-    signatureUrl: (() => {
-      try {
-        const c = document.getElementById('sigCanvas');
-        return c.toDataURL();
-      } catch { return ''; }
-    })(),
-    submittedAt: new Date().toISOString()
-  };
-
-  try {
-    await addApplication(payload);
-    showToast("ফরম সফলভাবে জমা হয়েছে 🎉");
-    document.getElementById('admissionForm').reset();
-    clearSignature();
-    studentPhotoBase64 = '';
-    document.getElementById('photoPreview').classList.add('hidden');
-    document.getElementById('photoPlaceholder').classList.remove('hidden');
-    document.getElementById('photoStatus').innerText = 'অটো-কমপ্রেস ফিচার সক্রিয়';
-    populateDistricts();
-    document.getElementById('stuTypeVal').value = 'নতুন';
-    document.querySelectorAll('.stuType-btn').forEach((b,i) => b.classList.toggle('active', i===0));
-    updateProgress();
-  } catch (err) {
-    showToast("ফরম জমা দিতে সমস্যা হয়েছে!", "fa-triangle-exclamation");
-  } finally {
-    btn.innerHTML = original;
-    btn.disabled = false;
-  }
-};
-
-function renderAdminList() {
-  const container = document.getElementById('applicationsList');
-  const totalEl   = document.getElementById('totalAppsCount');
-  const todayEl   = document.getElementById('todayAppsCount');
-  if (!container) return;
-
-  totalEl.innerText = allApplications.length;
-  const today = new Date().toISOString().split('T')[0];
-  todayEl.innerText = allApplications.filter(a => (a.submittedAt||'').startsWith(today)).length;
-
-  if (!allApplications.length) {
-    container.innerHTML = `
-      <div class="text-center py-10 text-slate-500 text-xs glass-card rounded-2xl">
-        <i class="fa-solid fa-inbox text-4xl mb-3 neon-cyan opacity-40 anim-float"></i>
-        <p class="font-bold">কোনো নতুন আবেদন জমা হয়নি</p>
-      </div>`;
-    return;
-  }
-
-  container.innerHTML = '';
-  allApplications.forEach((item) => {
-    const card = document.createElement('div');
-    card.className = 'glass-card p-3.5 rounded-2xl text-xs space-y-2.5 relative anim-slide-up shadow-lg';
-    card.innerHTML = `
-      <div class="flex items-center space-x-3">
-        <div class="w-13 h-13 rounded-2xl bg-y2kNav border border-neonPink/50 overflow-hidden flex-shrink-0 flex items-center justify-center shadow-md">
-          ${item.photo ? `<img src="${item.photo}" class="w-full h-full object-cover">` : `<i class="fa-solid fa-user text-slate-500 text-xl"></i>`}
+    <!-- নেভিগেশন বার -->
+    <header class="bg-white/80 backdrop-blur-md sticky top-0 z-40 border-b border-slate-200/80">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <!-- হেডার ছোট লোগো -->
+                <img src="1000054080.png" alt="App Logo" onerror="this.src='https://placehold.co/100x100/10b981/ffffff?text=APP'" class="w-9 h-9 rounded-xl object-cover shadow-sm border border-slate-200">
+                <span class="font-bold text-lg sm:text-xl text-slate-900 tracking-tight">আমাদের অ্যাপ</span>
+            </div>
+            <div>
+                <a href="app-debug.apk" download="app-debug.apk" onclick="handleDownloadClick()" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-4 py-2 rounded-full shadow-sm transition-all duration-200 active:scale-95">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                    <span>ডাউনলোড</span>
+                </a>
+            </div>
         </div>
-        <div class="flex-1 min-w-0">
-          <div class="flex items-center justify-between">
-            <h3 class="font-black text-sm text-white truncate">${item.name}</h3>
-            <span class="text-[9px] bg-neonPink/20 text-neonPink border border-neonPink/30 px-2 py-0.5 rounded-full font-bold">${item.stuClass}</span>
-          </div>
-          <p class="text-[10px] text-slate-300 mt-0.5">মোবাইল: <span class="neon-cyan font-mono font-bold">${item.phone}</span></p>
-          <p class="text-[9px] text-slate-400">তারিখ: ${new Date(item.submittedAt).toLocaleDateString('bn-BD')}</p>
+    </header>
+
+    <!-- মূল কন্টেন্ট এলাকা (Hero Section) -->
+    <main class="flex-grow">
+        <section class="relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24">
+            <!-- ব্যাকগ্রাউন্ড ডেকোরেশন -->
+            <div class="absolute inset-0 -z-10 bg-[radial-gradient(45rem_50rem_at_top,theme(colors.emerald.100),white)] opacity-60"></div>
+            
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+                <!-- অ্যাপ লোগো কার্ড -->
+                <div class="inline-block relative mb-6 animate-float">
+                    <div class="w-28 h-28 sm:w-36 sm:h-36 mx-auto bg-white rounded-3xl p-2 shadow-xl shadow-emerald-900/10 border border-slate-100 flex items-center justify-center">
+                        <!-- আপনার ছবির নাম: 1000054080.png -->
+                        <img src="1000054080.png" alt="App Official Logo" onerror="this.src='https://placehold.co/200x200/10b981/ffffff?text=LOGO'" class="w-full h-full object-cover rounded-2xl">
+                    </div>
+                    <!-- ভেরিফাইড ব্যাজ -->
+                    <span class="absolute -bottom-2 -right-2 bg-emerald-500 text-white p-1.5 rounded-full shadow-md border-2 border-white" title="নিরাপদ ও ভেরিফাইড অ্যাপ">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                    </span>
+                </div>
+
+                <!-- শিরোনাম ও বিবরণ -->
+                <h1 class="text-3xl sm:text-5xl font-bold text-slate-900 tracking-tight mb-4">
+                    অফিশিয়াল অ্যান্ড্রয়েড অ্যাপ ডাউনলোড করুন
+                </h1>
+                <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto mb-8 leading-relaxed">
+                    সবচেয়ে দ্রুত, নিরাপদ এবং সহজ অভিজ্ঞতার জন্য আমাদের অফিশিয়াল অ্যাপটি এখনই আপনার অ্যান্ড্রয়েড ফোনে ইনস্টল করুন।
+                </p>
+
+                <!-- অ্যাপ মেটা তথ্য (ভার্সন, প্ল্যাটফর্ম, নিরাপত্তা) -->
+                <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-6 mb-10 text-sm text-slate-600">
+                    <div class="flex items-center gap-1.5 bg-white px-3.5 py-1.5 rounded-full shadow-sm border border-slate-200/70">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                        <span>ফাইল: <strong class="text-slate-800">app-debug.apk</strong></span>
+                    </div>
+                    <div class="flex items-center gap-1.5 bg-white px-3.5 py-1.5 rounded-full shadow-sm border border-slate-200/70">
+                        <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                        <span>১০০% ভাইরাস মুক্ত</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 bg-white px-3.5 py-1.5 rounded-full shadow-sm border border-slate-200/70">
+                        <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                        <span>Android 6.0+</span>
+                    </div>
+                </div>
+
+                <!-- প্রধান ডাউনলোড বাটন -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <!-- আপনার APK ফাইলের নাম: app-debug.apk -->
+                    <a href="app-debug.apk" download="app-debug.apk" onclick="handleDownloadClick()" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold text-lg px-8 py-4 rounded-2xl shadow-lg shadow-emerald-600/30 transition-all duration-200 transform hover:-translate-y-0.5 active:scale-95">
+                        <svg class="w-6 h-6 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                        <span>এখনই ডাউনলোড করুন (APK)</span>
+                    </a>
+                </div>
+                <p class="mt-3 text-xs text-slate-400">সরাসরি ডাউনলোড লিংক • কোনো বিজ্ঞাপন নেই</p>
+            </div>
+        </section>
+
+        <!-- অ্যাপের মূল বৈশিষ্ট্যসমূহ (Features Section) -->
+        <section class="py-12 bg-white border-y border-slate-200/70">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6">
+                <div class="text-center mb-10">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">কেন আমাদের অ্যাপটি ব্যবহার করবেন?</h2>
+                    <p class="text-slate-500 mt-2">ব্যবহারকারীদের সুবিধার্থে অ্যাপটিতে যুক্ত করা হয়েছে আধুনিক সব ফিচার</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- ফিচার ১ -->
+                    <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200/60 hover:shadow-md transition-shadow">
+                        <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">সুপার ফাস্ট স্পিড</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">অ্যাপটি অত্যন্ত হালকা এবং দ্রুতগতির, যা যেকোনো ইন্টারনেট স্পিডে স্মুথলি কাজ করে।</p>
+                    </div>
+
+                    <!-- ফিচার ২ -->
+                    <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200/60 hover:shadow-md transition-shadow">
+                        <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">সম্পূর্ণ নিরাপদ</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">আপনার তথ্যের সর্বোচ্চ সুরক্ষা নিশ্চিত করতে আধুনিক সিকিউরিটি সিস্টেম ব্যবহার করা হয়েছে।</p>
+                    </div>
+
+                    <!-- ফিচার ৩ -->
+                    <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200/60 hover:shadow-md transition-shadow">
+                        <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-xl flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5"></path></svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">সহজ ইন্টারফেস</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">যেকোনো বয়সের মানুষ খুব সহজেই অ্যাপটির সকল অপশন বুঝতে এবং ব্যবহার করতে পারবেন।</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- কিভাবে ইনস্টল করবেন (Installation Guide) -->
+        <section class="py-14 max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200/80">
+                <h2 class="text-2xl font-bold text-slate-900 mb-6 text-center">কিভাবে অ্যাপটি ইনস্টল করবেন?</h2>
+                
+                <div class="space-y-5">
+                    <div class="flex items-start gap-4">
+                        <div class="w-8 h-8 rounded-full bg-emerald-600 text-white font-bold flex items-center justify-center flex-shrink-0 mt-0.5">১</div>
+                        <div>
+                            <h4 class="font-bold text-slate-800">APK ফাইলটি ডাউনলোড করুন</h4>
+                            <p class="text-sm text-slate-600 mt-1">উপরের সবুজ <strong>"এখনই ডাউনলোড করুন (APK)"</strong> বাটনে ক্লিক করে <code class="bg-slate-100 px-1.5 py-0.5 rounded text-emerald-700">app-debug.apk</code> ফাইলটি ডাউনলোড সম্পন্ন করুন।</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div class="w-8 h-8 rounded-full bg-emerald-600 text-white font-bold flex items-center justify-center flex-shrink-0 mt-0.5">২</div>
+                        <div>
+                            <h4 class="font-bold text-slate-800">Unknown Sources অনুমতি দিন</h4>
+                            <p class="text-sm text-slate-600 mt-1">ফাইলটি ওপেন করার পর ফোনের সেটিংস থেকে <strong>"Allow from this source"</strong> বা <strong>"Unknown Sources"</strong> অপশনটি চালু (Enable) করে দিন।</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div class="w-8 h-8 rounded-full bg-emerald-600 text-white font-bold flex items-center justify-center flex-shrink-0 mt-0.5">৩</div>
+                        <div>
+                            <h4 class="font-bold text-slate-800">ইনস্টল সম্পন্ন করুন</h4>
+                            <p class="text-sm text-slate-600 mt-1">এবার <strong>Install</strong> বাটনে ক্লিক করুন। কয়েক সেকেন্ডের মধ্যেই অ্যাপটি আপনার ফোনে ইনস্টল হয়ে যাবে।</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ফুটার -->
+    <footer class="bg-slate-900 text-slate-400 py-8 text-center text-sm">
+        <div class="max-w-5xl mx-auto px-4">
+            <p class="mb-2 text-slate-300 font-medium">&copy; ২০২৬ সর্বস্বত্ব সংরক্ষিত।</p>
+            <p class="text-xs text-slate-500">সুরক্ষিত ও অফিশিয়াল অ্যাপ ডাউনলোড পোর্টাল</p>
         </div>
-      </div>
-      <div class="flex items-center justify-end space-x-2 border-t border-white/10 pt-2.5">
-        <button onclick="window.printSlip('${item.id}')" class="text-[10px] bg-neonCyan/20 text-neonCyan border border-neonCyan/40 px-3 py-1.5 rounded-xl font-bold active:scale-95 hover:bg-neonCyan hover:text-black transition">
-          <i class="fa-solid fa-print mr-1"></i> প্রিন্ট
-        </button>
-        <button onclick="window.deleteApplication('${item.id}')" class="text-[10px] bg-rose-500/20 text-rose-300 border border-rose-500/40 px-3 py-1.5 rounded-xl font-bold active:scale-95 hover:bg-rose-500 hover:text-white transition">
-          <i class="fa-solid fa-trash mr-1"></i> ডিলিট
-        </button>
-      </div>
-    `;
-    container.appendChild(card);
-  });
-}
+    </footer>
 
-window.printSlip = function(id) {
-  const item = allApplications.find(x => x.id === id);
-  if (!item) return;
-
-  const details = document.getElementById('printDetails');
-  details.innerHTML = `
-    <div class="grid grid-cols-2 gap-2 border-b pb-2">
-      <p><strong>শিক্ষার্থীর নাম:</strong> ${item.name}</p>
-      <p><strong>শ্রেণী:</strong> ${item.stuClass}</p>
-      <p><strong>বয়স:</strong> ${item.age || 'N/A'}</p>
-      <p><strong>মোবাইল:</strong> ${item.phone}</p>
+    <!-- ডাউনলোড নোটিফিকেশন টোস্ট মেসেজ (Alert এর পরিবর্তে) -->
+    <div id="downloadToast" class="fixed bottom-5 right-5 left-5 sm:left-auto sm:w-96 bg-slate-900 text-white px-5 py-4 rounded-2xl shadow-2xl border border-slate-700 transform translate-y-24 opacity-0 transition-all duration-300 z-50 flex items-center gap-3">
+        <div class="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center flex-shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+        </div>
+        <div>
+            <p class="font-semibold text-sm">ডাউনলোড শুরু হয়েছে!</p>
+            <p class="text-xs text-slate-300 mt-0.5">আপনার ব্রাউজারের ডাউনলোড বার চেক করুন।</p>
+        </div>
     </div>
-    <div class="grid grid-cols-2 gap-2 border-b py-2">
-      <p><strong>পিতার নাম:</strong> ${item.fatherName || 'N/A'} (${item.fatherOcc || ''})</p>
-      <p><strong>মাতার নাম:</strong> ${item.motherName || 'N/A'} (${item.motherOcc || ''})</p>
-    </div>
-    <div class="border-b py-2">
-      <p><strong>স্থায়ী ঠিকানা:</strong> ${item.permVill || ''}, ${item.permPo || ''}, ${item.permThana || ''}, ${item.permDist || ''}</p>
-    </div>
-    ${item.signatureUrl ? `<div class="mt-4"><p><strong>ডিজিটাল স্বাক্ষর:</strong></p><img src="${item.signatureUrl}" class="h-12 border p-1 mt-1"></div>` : ''}
-  `;
 
-  const slip = document.getElementById('printableSlip');
-  slip.classList.remove('hidden');
-  window.print();
-  slip.classList.add('hidden');
-};
-
-initBackend();
-</script>
+    <script>
+        // ডাউনলোড বাটনে ক্লিক করলে ইউজারকে সুন্দর একটি নোটিফিকেশন দেখানোর ফাংশন
+        function handleDownloadClick() {
+            const toast = document.getElementById('downloadToast');
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 4000);
+        }
+    </script>
 </body>
-      </html>
+</html>
